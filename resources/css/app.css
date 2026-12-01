@@ -1,0 +1,63 @@
+@import 'tailwindcss';
+
+/* FlyonUI: komponen UI (button, modal, dropdown, dll). Tema bawaan dimatikan, kita pakai tema sendiri di bawah. */
+@plugin "flyonui" {
+    themes: false;
+}
+@source "../../node_modules/flyonui/dist/js/*.js";
+
+@source '../**/*.blade.php';
+@source '../**/*.js';
+@source inline("{border,bg,text}-{green,red,sky}-{300,500}{,/10,/30}");
+
+/* Tema AniWorld: Modern Dark Anime Discovery Platform */
+@plugin "flyonui/theme" {
+    name: "aniworld";
+    default: true;
+    prefersdark: true;
+    color-scheme: dark;
+
+    --color-base-100: #0B0B14;
+    --color-base-200: #10101D;
+    --color-base-300: #151525;
+    --color-base-content: #F8FAFC;
+
+    --color-primary: #8B5CF6;
+    --color-primary-content: #FFFFFF;
+    --color-secondary: #6366F1;
+    --color-secondary-content: #FFFFFF;
+    --color-accent: #22D3EE;
+    --color-accent-content: #0B0B14;
+    --color-neutral: #151525;
+    --color-neutral-content: #F8FAFC;
+
+    --color-info: #38BDF8;
+    --color-info-content: #0B0B14;
+    --color-success: #22C55E;
+    --color-success-content: #0B0B14;
+    --color-warning: #FACC15;
+    --color-warning-content: #0B0B14;
+    --color-error: #F87171;
+    --color-error-content: #0B0B14;
+}
+
+/* Warna khusus AniWorld. primary, secondary, accent sekarang diatur oleh tema di atas. */
+@theme {
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+    --color-base: #0B0B14;
+    --color-surface: #10101D;
+    --color-card: #151525;
+    --color-ink: #F8FAFC;
+    --color-muted: #94A3B8;
+    --color-line: rgba(255, 255, 255, 0.08);
+}
+
+html {
+    background-color: var(--color-base);
+}
+
+/* Sembunyikan elemen Alpine sebelum Alpine siap (mencegah kedipan) */
+[x-cloak] {
+    display: none !important;
+}

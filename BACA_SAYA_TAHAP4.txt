@@ -1,0 +1,33 @@
+AniWorld - Paket Tahap 4 (Dashboard Admin)
+
+Ekstrak isi ZIP ini ke C:\xampp\htdocs\AniWorld (pilih "Replace" jika ditanya).
+
+FILE BARU (21)
+  app/Http/Controllers/Admin/CategoryController.php
+  app/Http/Controllers/Admin/RecommendedAnimeController.php
+  app/Http/Controllers/Admin/UserController.php
+  app/Http/Requests/Admin/CategoryRequest.php
+  app/Http/Requests/Admin/RecommendedAnimeRequest.php
+  app/Models/Category.php
+  app/Models/RecommendedAnime.php
+  app/View/Components/EditorPicks.php
+  database/migrations/2026_11_29_000001_create_categories_table.php
+  database/migrations/2026_11_29_000002_create_recommended_animes_table.php
+  database/seeders/CategorySeeder.php
+  resources/views/layouts/admin.blade.php
+  resources/views/components/admin/sidebar.blade.php
+  resources/views/components/admin/field.blade.php
+  resources/views/components/editor-picks.blade.php
+  resources/views/vendor/pagination/admin.blade.php
+  resources/views/admin/categories/{index,create,edit,_form}.blade.php
+  resources/views/admin/recommended/{index,create,edit,_form}.blade.php
+  resources/views/admin/users/index.blade.php
+
+FILE YANG DITIMPA (4)
+  app/Http/Controllers/Admin/DashboardController.php
+  resources/views/admin/dashboard.blade.php
+  routes/web.php
+  database/seeders/DatabaseSeeder.php
+
+EDIT MANUAL (1 baris) - lihat penjelasan di chat:
+  resources/views/dashboard/index.blade.php  -> tambah  <x-editor-picks />
